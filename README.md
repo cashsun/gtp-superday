@@ -23,6 +23,7 @@ npm start                    # http://localhost:3000, seed 42
 npm start -- --port 4000     # custom port (or -p 4000, or PORT=4000 npm start)
 npm start -- --seed 7        # different data (or -s 7)
 npm run start:random         # new random seed on every start
+npm start -- --now 2026-12-15T13:00:00Z   # pretend it is this time (clock stays fixed)
 ```
 
 Then open **http://localhost:3000/api** for the API reference: every endpoint with its parameters, a clickable example and the live response.

@@ -146,17 +146,27 @@ function parseIntArg(name, raw, min, max) {
 }
 
 if (require.main === module) {
-  const { values } = parseArgs({ options: { port: { type: 'string', short: 'p' }, seed: { type: 'string', short: 's' } } });
+  const { values } = parseArgs({ options: {
+    port: { type: 'string', short: 'p' },
+    seed: { type: 'string', short: 's' },
+    now: { type: 'string' }, // fixed simulated time, e.g. 2026-12-15T13:00:00Z
+  } });
   const port = parseIntArg('port', values.port ?? process.env.PORT ?? 3000, 0, 65535);
   const rawSeed = values.seed ?? process.env.SEED;
   const seed = rawSeed === undefined ? Math.floor(Math.random() * 2 ** 31) : parseIntArg('seed', rawSeed, 0, 2 ** 32 - 1);
 
-  const server = createServer({ seed });
+  const fixedNow = values.now === undefined ? null : new Date(values.now);
+  if (fixedNow && Number.isNaN(fixedNow.getTime())) {
+    console.error(`Invalid --now: ${values.now} (use an ISO time such as 2026-12-15T13:00:00Z)`);
+    process.exit(1);
+  }
+  const server = createServer({ seed, ...(fixedNow && { clock: () => fixedNow }) });
   server.listen(port, () => {
     console.log(`Mock market data server listening on http://localhost:${port}`);
     console.log(`API reference: http://localhost:${port}/api`);
     console.log(`Data: business days from ${server.marketData.dates[0]}, each published after its market's close`);
     console.log(`Seed: ${seed}  (start with --seed ${seed} to reproduce this data set)`);
+    if (fixedNow) console.log(`Clock: fixed at ${fixedNow.toISOString()}`);
   });
 }
 
