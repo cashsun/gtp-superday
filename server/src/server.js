@@ -44,8 +44,9 @@ function createHandler(data, clock) {
       for (let i = list.length - 1; i >= 0; i--) if (list[i] <= date && isClosed(code, list[i])) return list[i];
       return null;
     };
-    // Latest date on which any market has closed.
-    const latestAny = () => dates.findLast((d) => Object.values(closeTimes).some((c) => c[d] <= now));
+    // Latest date with any published value (a holiday close publishes nothing). Before any close: the first date.
+    const latestAny = () => dates.findLast((d) => Object.entries(closeTimes)
+      .some(([code, c]) => !calendars[code].holidays[d] && c[d] <= now)) ?? first;
 
     if (!prefix) return [302, null, { Location: '/api' }];
     if (prefix !== 'api') return [404, { error: 'Not found. API reference: /api' }];
@@ -119,7 +120,14 @@ function createServer({ seed, clock = () => new Date(), until }) {
   });
   const handle = createHandler(data, clock);
   const server = http.createServer((req, res) => {
-    const [status, body, headers = {}] = handle(req);
+    let result;
+    try {
+      result = handle(req);
+    } catch (err) { // one bad request must not take the server down mid-interview
+      console.error(err);
+      result = [500, { error: 'Internal server error' }];
+    }
+    const [status, body, headers = {}] = result;
     const html = typeof body === 'string';
     res.writeHead(status, { 'Content-Type': html ? 'text/html; charset=utf-8' : 'application/json', ...headers });
     res.end(body === null ? undefined : html ? body : JSON.stringify(body, null, 2));

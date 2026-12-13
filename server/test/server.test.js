@@ -221,3 +221,14 @@ test('dates after the market\'s local today are 404; local today before the open
   assert.equal((await getAt('2026-12-14T12:00:00Z', '/api/indices?date=2026-12-16'))[0], 404);
   assert.equal((await getAt('2026-12-14T12:00:00Z', '/api/fx?date=2026-12-16'))[0], 404);
 });
+
+test('data range skips holiday closes; /api works before any close', async () => {
+  // 2027-01-01 07:00 UTC: Tokyo, Hong Kong and Sydney have passed their close, but all three are on holiday
+  const [, body] = await getAt('2027-01-01T07:00:00Z', '/api/indices/SPX?date=2030-01-01');
+  assert.equal(body.dataRange.to, '2026-12-31');
+  const s = createServer({ seed: 42, clock: () => new Date('2025-01-01T00:00:00Z') });
+  await new Promise((resolve) => s.listen(0, resolve));
+  const res = await fetch(`http://localhost:${s.address().port}/api`);
+  s.close();
+  assert.equal(res.status, 200);
+});

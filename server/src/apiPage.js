@@ -37,7 +37,7 @@ function renderApiPage({ seed, dates, indices, fx, calendars, closeTimes, now, l
   const first = dates[0];
   // Example date: a recent day every market traded and has closed, so examples never show a 404.
   const settled = dates.filter((d) => Object.entries(calendars).every(([code, c]) => !c.holidays[d] && closeTimes[code][d] <= now));
-  const recent = settled[Math.max(0, settled.length - 3)];
+  const recent = settled.at(-3) ?? settled[0] ?? first; // fallbacks only matter at the very start of the data
   const closeOf = (code) => `${calendars[code].close} ${calendars[code].timeZone}`;
 
   const cards = endpoints(first, last, recent).map((e) => `

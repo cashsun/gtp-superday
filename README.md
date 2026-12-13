@@ -33,7 +33,7 @@ Stop the server with `Ctrl+C`. Run the tests with `npm test`.
 
 - **Seed:** the seed fixes the data. `npm start` always uses seed 42; the server prints the seed it uses, so any run can be reproduced.
 - **Dates:** business days (Mon–Fri) from 2025-01-01. With the same seed, a date keeps its value across restarts.
-- **Close times:** a day's value appears only after its market closes (for example SPX at 16:00 New York, FX at the 16:00 London fix). Before the close, a request for today returns the previous business day's close, so check `asOfDate`. A running server picks up each new close without a restart.
+- **Close times:** a day's value appears only after its market closes (for example SPX at 16:00 New York, FX at the 16:00 London fix). Before the close, a request for today returns the previous business day's close, so check `asOfDate`. A running server picks up each new close without a restart for about a year.
 - **Holidays:** an index has no level on its exchange's holidays. FX rates exist for every business day. Calendars cover 2025–2027.
 - **Values:** random walks that stay near a typical level for each index and FX pair.
 
