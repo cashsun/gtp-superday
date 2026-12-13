@@ -1,0 +1,16 @@
+{
+  "name": "qis-mock-market-data",
+  "version": "1.0.0",
+  "description": "Mock index level and FX rate API for the QIS pair-programming interview",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js --seed 42",
+    "start:random": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.3"
+  },
+  "license": "MIT"
+}

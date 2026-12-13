@@ -1,0 +1,12 @@
+{
+  "SPX":  { "name": "S&P 500",                      "currency": "USD", "calendar": "NYSE",  "typicalLevel": 6900,  "annualVol": 0.16 },
+  "NDX":  { "name": "Nasdaq 100",                   "currency": "USD", "calendar": "NYSE",  "typicalLevel": 25500, "annualVol": 0.21 },
+  "INDU": { "name": "Dow Jones Industrial Average", "currency": "USD", "calendar": "NYSE",  "typicalLevel": 48000, "annualVol": 0.15 },
+  "SX5E": { "name": "EURO STOXX 50",                "currency": "EUR", "calendar": "EUREX", "typicalLevel": 5700,  "annualVol": 0.18 },
+  "DAX":  { "name": "DAX 40",                       "currency": "EUR", "calendar": "EUREX", "typicalLevel": 24000, "annualVol": 0.19 },
+  "UKX":  { "name": "FTSE 100",                     "currency": "GBP", "calendar": "LSE",   "typicalLevel": 9800,  "annualVol": 0.14 },
+  "NKY":  { "name": "Nikkei 225",                   "currency": "JPY", "calendar": "JPX",   "typicalLevel": 50000, "annualVol": 0.22 },
+  "HSI":  { "name": "Hang Seng Index",              "currency": "HKD", "calendar": "HKEX",  "typicalLevel": 25800, "annualVol": 0.25 },
+  "SMI":  { "name": "Swiss Market Index",           "currency": "CHF", "calendar": "SIX",   "typicalLevel": 13000, "annualVol": 0.14 },
+  "AS51": { "name": "S&P/ASX 200",                  "currency": "AUD", "calendar": "ASX",   "typicalLevel": 8700,  "annualVol": 0.14 }
+}

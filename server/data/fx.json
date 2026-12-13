@@ -1,0 +1,8 @@
+{
+  "EURUSD": { "typicalRate": 1.085,  "annualVol": 0.07 },
+  "GBPUSD": { "typicalRate": 1.27,   "annualVol": 0.08 },
+  "AUDUSD": { "typicalRate": 0.66,   "annualVol": 0.10 },
+  "USDJPY": { "typicalRate": 151.5,  "annualVol": 0.10 },
+  "USDCHF": { "typicalRate": 0.882,  "annualVol": 0.07 },
+  "USDHKD": { "typicalRate": 7.80,   "annualVol": 0.003 }
+}
